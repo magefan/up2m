@@ -163,6 +163,8 @@ if [ -n "${TFA_MODULES}" ]; then
     php "${ROOT_DIR}/bin/magento" module:disable ${TFA_MODULES} || die "Failed to disable 2FA modules"
 fi
 
+php "${ROOT_DIR}/bin/magento" cache:flush || die "cache:flush failed"
+
 # ---------------------------------------------------------------------------
 # Create snapshot for future installations of this version
 # ---------------------------------------------------------------------------
