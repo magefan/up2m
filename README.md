@@ -20,3 +20,12 @@ gedit conf.cfg
 cd /var/www/up2m
 ./install.sh 2.4.6-p3
 ```
+
+By default the instance is named `m2_<version>` (e.g. `m2_246p3`, then `m2_246p3v2`, ...).
+To use a custom name (letters, digits and underscores only), pass it as the second argument:
+
+```
+./install.sh 2.4.8 my_store
+```
+
+The name is used for the database, the web directory (`$WWW_DIR/my_store-root`) and the URL (`http://127.0.0.1/my_store/`).

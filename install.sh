@@ -1,7 +1,7 @@
 #!/bin/bash
 if [ -z "$1" ]
 then
-    echo -e "Instance name is missing. Try to run:\n $0 newmagento2";
+    echo -e "Magento version is missing. Try to run:\n $0 2.4.8 [custom_instance_name]";
     exit;
 fi
 
@@ -34,11 +34,24 @@ fi
 VERSION_WITHOUT_DOTS=$(echo "$1" | tr -d '.')
 VERSION_WITHOUT_DOTS=$(echo "$VERSION_WITHOUT_DOTS" | tr -d '-')
 
-DB_NAME="m2_${VERSION_WITHOUT_DOTS}";
+if [ -n "$2" ]; then
+    # Custom instance name: used as DB name, web dir and URL path
+    DB_NAME="$2"
+    if [[ ! "$DB_NAME" =~ ^[A-Za-z0-9_]+$ ]]; then
+        echo "Invalid instance name '${DB_NAME}'. Use only letters, digits and underscores." >&2
+        exit 1
+    fi
+    if [ -e "${WWW_DIR}/${DB_NAME}-root" ] || [ -e "${WWW_DIR}/${DB_NAME}" ]; then
+        echo "Instance '${DB_NAME}' already exists in ${WWW_DIR}. Choose another name." >&2
+        exit 1
+    fi
+else
+    DB_NAME="m2_${VERSION_WITHOUT_DOTS}";
+fi
 
 echo "${WWW_DIR}/${DB_NAME}-root"
 
-if [ -d "${WWW_DIR}/${DB_NAME}-root" ]; then
+if [ -z "$2" ] && [ -d "${WWW_DIR}/${DB_NAME}-root" ]; then
     DB_NAME="m2_${VERSION_WITHOUT_DOTS}v"
     if [ -d "${WWW_DIR}/${DB_NAME}2-root" ]; then
         version_suffix=3
