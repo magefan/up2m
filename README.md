@@ -29,3 +29,8 @@ To use a custom name (letters, digits and underscores only), pass it as the seco
 ```
 
 The name is used for the database, the web directory (`$WWW_DIR/my_store-root`) and the URL (`http://127.0.0.1/my_store/`).
+
+### Snapshots
+
+The first installation of a version does the full Magento install (setup:install, sample data, setup:upgrade) and then saves a snapshot to `snapshots/<version>/` (`files/` + `db.sql.gz`, static/generated files and caches removed).
+Next installations of the same version restore that snapshot instead: copy files, import DB, update `env.php`, base URL and search index prefix, reindex search. Delete `snapshots/<version>` to force a fresh install.
