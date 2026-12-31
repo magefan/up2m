@@ -151,6 +151,9 @@ ln -s "${ROOT_DIR}/pub/" "${WWW_DIR}/${DB_NAME}"
 
 php "${ROOT_DIR}/bin/magento" sampledata:deploy || die "sampledata:deploy failed"
 
+php "${ROOT_DIR}/bin/magento" setup:upgrade || die "setup:upgrade failed"
+php "${ROOT_DIR}/bin/magento" deploy:mode:set developer || die "deploy:mode:set failed"
+
 echo "Disabling 2FA modules..." >&2
 TFA_MODULES=""
 for module in Magento_AdminAdobeImsTwoFactorAuth Magento_TwoFactorAuth; do
@@ -159,9 +162,6 @@ done
 if [ -n "${TFA_MODULES}" ]; then
     php "${ROOT_DIR}/bin/magento" module:disable ${TFA_MODULES} || die "Failed to disable 2FA modules"
 fi
-php "${ROOT_DIR}/bin/magento" setup:upgrade || die "setup:upgrade failed"
-php "${ROOT_DIR}/bin/magento" deploy:mode:set developer || die "deploy:mode:set failed"
-
 
 # ---------------------------------------------------------------------------
 # Create snapshot for future installations of this version
