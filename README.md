@@ -34,3 +34,12 @@ The name is used for the database, the web directory (`$WWW_DIR/my_store-root`) 
 
 The first installation of a version does the full Magento install (setup:install, sample data, setup:upgrade) and then saves a snapshot to `snapshots/<version>/` (`files/` + `db.sql.gz`, static/generated files, caches, `var/log` and `var/composer_home` removed).
 Next installations of the same version restore that snapshot instead: copy files, import DB, update `env.php`, base URL and search index prefix, reindex search. Delete `snapshots/<version>` to force a fresh install.
+
+## Removing an instance
+
+```
+./remove.sh test2        # asks for confirmation
+./remove.sh test2 -y     # no confirmation
+```
+
+Removes `$WWW_DIR/test2` (symlink), `$WWW_DIR/test2-root`, the instance database (name taken from `app/etc/env.php`) and its own search indices. Indices with the shared default prefix `magento2` are never touched.
