@@ -32,5 +32,5 @@ The name is used for the database, the web directory (`$WWW_DIR/my_store-root`) 
 
 ### Snapshots
 
-The first installation of a version does the full Magento install (setup:install, sample data, setup:upgrade) and then saves a snapshot to `snapshots/<version>/` (`files/` + `db.sql.gz`, static/generated files and caches removed).
+The first installation of a version does the full Magento install (setup:install, sample data, setup:upgrade) and then saves a snapshot to `snapshots/<version>/` (`files/` + `db.sql.gz`, static/generated files, caches, `var/log` and `var/composer_home` removed).
 Next installations of the same version restore that snapshot instead: copy files, import DB, update `env.php`, base URL and search index prefix, reindex search. Delete `snapshots/<version>` to force a fresh install.

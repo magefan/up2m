@@ -176,6 +176,8 @@ if cp -a "${ROOT_DIR}" "${SNAPSHOT_TMP}/files" \
         var/view_preprocessed \
         var/cache \
         var/page_cache \
+        var/log \
+        var/composer_home \
         generated/code \
         generated/metadata \
         pub/static/_cache \
